@@ -18,14 +18,16 @@
 </header>
 
 <main>
-  <section class="headline">
+  <div class="rule"></div>
+  <section class="hero">
     <p class="kicker">الشهر الواحد، من مجموعة الاختبار</p>
     <p class="big"><b id="risk-money">0</b><span>ج.م</span></p>
     <p class="sub">فلوس شهرية جوه أعلى 10% عملاء خطر، من أصل <b id="total-money">0</b> ج.م في المجموعة. <span id="share">0%</span> من الإيراد الشهري معرّض.</p>
     <div class="bar"><i id="risk-bar"></i></div>
   </section>
 
-  <section class="panel editor">
+  <div class="grid">
+  <section class="editor">
     <h2>جرّب عميل</h2>
     <div class="fields">
       <label>مدة الاشتراك <b id="v-tenure">12</b> شهر
@@ -44,15 +46,16 @@
     <button type="button" class="ghost" id="random">عميل حقيقي عشوائي</button>
   </section>
 
-  <section class="panel result">
+  <section class="result">
     <h2>احتمال الانسحاب</h2>
     <p class="pct"><b id="pct">0</b><span>%</span></p>
     <div class="meter"><i id="meter"></i></div>
     <p class="verdict" id="verdict">—</p>
     <ul class="reasons" id="reasons"></ul>
   </section>
+  </div>
 
-  <section class="panel table">
+  <section class="table">
     <h2>أعلى 12 عميل خطرًا</h2>
     <p class="hint">آخر عمود هو الحقيقة من البيانات، مش توقع الموديل.</p>
     <div class="scroll">
@@ -63,9 +66,9 @@
     </div>
   </section>
 
-  <section class="panel model">
+  <section class="model">
     <h2>الموديل</h2>
-    <div class="grid">
+    <div class="grid4">
       <div><b id="m-auc">—</b><span>ROC AUC</span></div>
       <div><b id="m-ap">—</b><span>average precision</span></div>
       <div><b id="m-lift">—</b><span>lift في أعلى 10%</span></div>
