@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stay · customer churn dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="24" height="24"><path d="M16 27c6-4.2 9-8.2 9-12.4A5.6 5.6 0 0 0 16 11a5.6 5.6 0 0 0-9 3.6C7 18.8 10 22.8 16 27z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg>
+    </span>
+    <div><h1 data-i18n="brand">Stay</h1><p data-i18n="tagline">Who leaves next month, and how much it costs</p></div>
+  </div>
+  <span class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">EN</button><button type="button" data-lang="ar">العربية</button></span>
+  <span class="chip" data-i18n="chip">IBM Telco data · 7,043 customers</span>
+</header>
+
+<main>
+  <div class="rule"></div>
+  <section class="hero">
+    <p class="kicker" data-i18n="kicker">One month, from the test set</p>
+    <p class="big"><b id="risk-money">0</b><span data-i18n="currency">EGP</span></p>
+    <p class="sub"><span data-i18n="sub_a">Monthly revenue inside the riskiest 10% of customers, out of</span> <b id="total-money">0</b> <span data-i18n="currency">EGP</span> <span data-i18n="sub_b">in the set.</span> <span id="share">0%</span> <span data-i18n="sub_c">of the monthly revenue is exposed.</span></p>
+    <div class="bar"><i id="risk-bar"></i></div>
+  </section>
+
+  <div class="grid">
+  <section class="editor">
+    <h2 data-i18n="editor_title">Try a customer</h2>
+    <div class="fields">
+      <label><span data-i18n="f_tenure">Tenure</span> <b id="v-tenure">12</b> <i data-i18n="u_months">months</i>
+        <input type="range" id="tenure" min="0" max="72" step="1" value="12"></label>
+      <label><span data-i18n="f_monthly">Monthly bill</span> <b id="v-monthly">70</b> <i data-i18n="currency">EGP</i>
+        <input type="range" id="MonthlyCharges" min="18" max="120" step="0.5" value="70"></label>
+      <label><span data-i18n="f_contract">Contract</span>
+        <select id="Contract"></select></label>
+      <label><span data-i18n="f_internet">Internet service</span>
+        <select id="InternetService"></select></label>
+      <label><span data-i18n="f_support">Tech support</span>
+        <select id="TechSupport"></select></label>
+      <label><span data-i18n="f_payment">Payment method</span>
+        <select id="PaymentMethod"></select></label>
+    </div>
+    <button type="button" class="ghost" id="random" data-i18n="random">Random real customer</button>
+  </section>
+
+  <section class="result">
+    <h2 data-i18n="result_title">Churn probability</h2>
+    <p class="pct"><b id="pct">0</b><span>%</span></p>
+    <div class="meter"><i id="meter"></i></div>
+    <p class="verdict" id="verdict">—</p>
+    <ul class="reasons" id="reasons"></ul>
+  </section>
+  </div>
+
+  <section class="table">
+    <h2 data-i18n="table_title">Top 12 customers at risk</h2>
+    <p class="hint" data-i18n="table_hint">The last column is the truth from the data, not the model's guess.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>#</th><th data-i18n="th_tenure">tenure</th><th data-i18n="th_bill">bill</th><th data-i18n="th_contract">contract</th><th data-i18n="th_proba">probability</th><th data-i18n="th_churned">actually churned</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="model">
+    <h2 data-i18n="model_title">The model</h2>
+    <div class="grid4">
+      <div><b id="m-auc">—</b><span>ROC AUC</span></div>
+      <div><b id="m-ap">—</b><span>average precision</span></div>
+      <div><b id="m-lift">—</b><span data-i18n="m_lift">lift in the top 10%</span></div>
+      <div><b id="m-caught">—</b><span data-i18n="m_caught">churners caught</span></div>
+    </div>
+  </section>
+</main>
+<footer data-i18n="footer">Code from scratch · IBM Telco Customer Churn data · MH©2027</footer>
+<script src="app.js"></script>
+</body>
+</html>
