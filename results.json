@@ -1,0 +1,50 @@
+{
+  "rows": 7043,
+  "churners": 1869,
+  "churn_rate": 0.2654,
+  "train_rows": 5282,
+  "test_rows": 1761,
+  "test_churners": 467,
+  "cv_average_precision_mean": 0.662,
+  "cv_average_precision_std": 0.035,
+  "test_average_precision": 0.643,
+  "test_roc_auc": 0.836,
+  "recall_at_80pct_precision": 0.201,
+  "top_decile_lift": 2.79,
+  "top_decile_caught": 130,
+  "top_decile_size": 176,
+  "monthly_revenue_at_risk": 14087.95,
+  "monthly_revenue_test_total": 113543.9,
+  "confusion_matrix": {
+    "tn": 966,
+    "fp": 328,
+    "fn": 105,
+    "tp": 362
+  },
+  "top_features": [
+    {
+      "feature": "tenure",
+      "importance": 0.143
+    },
+    {
+      "feature": "Contract",
+      "importance": 0.11
+    },
+    {
+      "feature": "TotalCharges",
+      "importance": 0.0288
+    },
+    {
+      "feature": "TechSupport",
+      "importance": 0.023
+    },
+    {
+      "feature": "InternetService",
+      "importance": 0.0227
+    },
+    {
+      "feature": "MonthlyCharges",
+      "importance": 0.0211
+    }
+  ]
+}
